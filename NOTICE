@@ -1,0 +1,16 @@
+sqlitedict -- persistent dict, backed by SQLite and pickle
+Licensed under the Apache License, Version 2.0.
+
+Original authors:
+  Radim Rehurek, Victor R. Escobar, Andrey Usov, Prasanna Swaminathan,
+  Jeff Quast, and contributors.
+
+Original project:
+  https://github.com/piskvorky/sqlitedict
+  (also previously hosted under RaRe-Technologies/sqlitedict)
+
+This repository is a community-maintained fork of the original project,
+which has been unmaintained since 2022. The fork preserves the original
+Apache-2.0 license and authorship, and modernizes the project for current
+Python versions (3.8-3.13). All original copyright remains with the
+original authors; fork maintenance by FriGo74.

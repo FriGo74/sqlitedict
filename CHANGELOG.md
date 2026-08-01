@@ -1,5 +1,25 @@
 # Changes
 
+## 2.2.0 (unreleased) — community fork revival
+
+First release of the community-maintained fork of
+[`piskvorky/sqlitedict`](https://github.com/piskvorky/sqlitedict) (original
+last released 2.1.0, unmaintained since 2022). No public API changes.
+
+- Migrated packaging from `setup.py` to a PEP 621 `pyproject.toml` (version
+  read dynamically from `sqlitedict.__version__`). This also removes the old
+  `setup.py develop` hook that force-installed `nose`, which is broken on
+  modern Python.
+- Replaced `nose` with `pytest` in the `Makefile`.
+- Expanded CI to Python 3.8-3.13 (was 3.7-3.10) and updated the workflow to
+  current `actions/checkout@v4` / `setup-python@v5` and an editable install.
+- Removed the upstream PyPI release workflow (it targeted the original
+  project's package name and used deprecated GitHub Actions).
+- Added `NOTICE` and a README banner documenting the fork and preserving
+  original authorship.
+- Verified: all 89 tests pass on Python 3.13/3.14, including with
+  warnings-as-errors.
+
 ## 2.1.0, 2022-12-03
 
 - Introduced weak references (PR [#165](https://github.com/RaRe-Technologies/sqlitedict/pull/165), [@mpenkov](https://github.com/mpenkov))

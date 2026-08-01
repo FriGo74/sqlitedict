@@ -4,32 +4,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - python-version: '3.7'
-          - python-version: '3.8'
-          - python-version: '3.9'
-          - python-version: '3.10'
+        python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13']
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Update pip
-        run: python -m pip install -U coverage flake8 pip pytest pytest-coverage pytest-benchmark
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip flake8
+          pip install -e ".[test]"
 
       - name: Flake8
         run: flake8 sqlitedict.py tests
 
-      - name: Install sqlitedict
-        run: python setup.py install
-
       - name: Prepare tests subdirectory
         run: |
-          rm -f tests/db
+          rm -rf tests/db
           mkdir -p tests/db
 
       - name: Run tests

@@ -5,12 +5,23 @@ sqlitedict -- persistent ``dict``, backed by SQLite
 |GithubActions|_
 |License|_
 
-.. |GithubActions| image:: https://github.com/RaRe-Technologies/sqlitedict/actions/workflows/python-package.yml/badge.svg
+.. |GithubActions| image:: https://github.com/FriGo74/sqlitedict/actions/workflows/python-package.yml/badge.svg
 .. |Downloads| image:: https://img.shields.io/pypi/dm/sqlitedict.svg
 .. |License| image:: https://img.shields.io/pypi/l/sqlitedict.svg
-.. _GithubActions: https://github.com/RaRe-Technologies/sqlitedict/actions/workflows/python-package.yml
+.. _GithubActions: https://github.com/FriGo74/sqlitedict/actions/workflows/python-package.yml
 .. _Downloads: https://pypi.python.org/pypi/sqlitedict
 .. _License: https://pypi.python.org/pypi/sqlitedict
+
+.. note::
+
+   **Community-maintained fork.** This is a fork of the original
+   `piskvorky/sqlitedict <https://github.com/piskvorky/sqlitedict>`_
+   (last released 2.1.0), which has been unmaintained since 2022. This fork
+   keeps the original Apache-2.0 license and authorship intact and modernizes
+   the project for current Python (3.8-3.13): packaging moves to
+   ``pyproject.toml``, CI runs across Python 3.8-3.13, and the dead
+   ``nose``-based tooling is replaced with ``pytest``. The public API is
+   unchanged.
 
 A lightweight wrapper around Python's sqlite3 database with a simple, Pythonic
 dict-like interface and support for multi-thread access:

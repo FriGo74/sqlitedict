@@ -20,6 +20,12 @@ pip-log.txt
 .coverage
 .tox
 .cache
+.pytest_cache
+tests/db
+
+# Virtual environments
+.venv
+.venv*
 
 # sqlite databases
 *.sqlite

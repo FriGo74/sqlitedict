@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlitedict"
+dynamic = ["version"]
+description = "Persistent dict in Python, backed by sqlite3 and pickle, multithread-safe (community-maintained fork)."
+readme = "README.rst"
+requires-python = ">=3.8"
+license = { file = "LICENSE.md" }
+keywords = ["sqlite", "persistent dict", "multithreaded"]
+authors = [
+    { name = "Radim Rehurek" },
+    { name = "Victor R. Escobar" },
+    { name = "Andrey Usov" },
+    { name = "Prasanna Swaminathan" },
+    { name = "Jeff Quast" },
+]
+maintainers = [{ name = "FriGo74" }]
+dependencies = []
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database :: Front-Ends",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov", "pytest-benchmark"]
+
+[project.urls]
+Homepage = "https://github.com/FriGo74/sqlitedict"
+"Original project" = "https://github.com/piskvorky/sqlitedict"
+Issues = "https://github.com/FriGo74/sqlitedict/issues"
+
+[tool.setuptools]
+py-modules = ["sqlitedict"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sqlitedict.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
